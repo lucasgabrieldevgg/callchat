@@ -1,0 +1,19 @@
+# CallChat — context for AI assistants
+
+Browser voice/video calls, no login: single `index.html` app, WebRTC P2P media, PeerJS public cloud for signaling only, local Whisper captions via transformers.js. Tests: `npm test` (static suite, CI) and `npm run e2e` (2-browser Playwright; needs `npm ci`, `npx playwright install chromium`, and a local server on port 8091).
+
+## Working rules
+
+- English first in docs; keep the Portuguese version (`README.pt-BR.md`) in sync at summary level.
+- No secrets in the repo — no keys, tokens, codes or personal data, in code, docs or examples.
+- Verify before claiming: check relative links resolve and read the diff before pushing.
+- Commit messages in English, conventional commits, one logical change per commit.
+
+## Design rules
+
+- No generic purple/blue gradients; solid colors with real contrast.
+- No bland default fonts; display type with personality.
+- No centered hero with a generic title; asymmetric, left-aligned layout.
+- No emoji as icons; simple shapes, lines or SVG only.
+- No identical cards in a row; vary sizes and spacing.
+
