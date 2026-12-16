@@ -6,7 +6,7 @@
 
 [English](README.md) · **Português**
 
-[![testes](https://github.com/lucasgabrieldevgg/callchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/callchat/actions/workflows/ci.yml)
+[![testes](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml)
 
 - Cria a sala e compartilha o link (`?sala=CODIGO`)
 - Voz + vídeo P2P (WebRTC) — a conversa vai direto de navegador pra navegador
@@ -18,14 +18,14 @@
 - Grátis: sinalização pelo cloud público do PeerJS, mídia 100% P2P
 
 ## Usar
-Abra **https://lucasgabrieldevgg.github.io/callchat**, toque em *Criar chamada* e manda o link.
+Abra **https://lucsdevgg.github.io/callchat**, toque em *Criar chamada* e manda o link.
 
 > Redes que bloqueiam P2P (alguns wi-fis de empresa/escola e 4G restrito) podem impedir a conexão — troque de rede nesse caso.
 
 ## Como funciona
 Sinalização WebRTC via [PeerJS Cloud](https://peerjs.com) (só apresenta os navegadores); áudio/vídeo/chat viajam direto entre os participantes (STUN do Google). Nada é gravado: sala some quando a chamada acaba.
 
-Feito por [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Feito por [lucsdevgg](https://github.com/lucsdevgg)
 ## Testar de verdade
 A suíte estática roda no CI (badge acima). O **e2e de 2 navegadores** valida conexão, mídia bidirecional e chat nos dois sentidos:
 
