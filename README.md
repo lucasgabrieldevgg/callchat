@@ -6,7 +6,7 @@
 
 **English** · [Português](README.pt-BR.md)
 
-[![tests](https://github.com/lucasgabrieldevgg/callchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/callchat/actions/workflows/ci.yml)
+[![tests](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml)
 
 - Create the room and share the link (`?room=CODE`)
 - P2P voice + video (WebRTC) — the conversation goes straight from browser to browser
@@ -18,14 +18,14 @@
 - Free: signaling via PeerJS public cloud, media 100% P2P
 
 ## Try it
-Open **https://lucasgabrieldevgg.github.io/callchat**, hit *Create call* and share the link.
+Open **https://lucsdevgg.github.io/callchat**, hit *Create call* and share the link.
 
 > **Note:** Networks that block P2P (some corporate/school wi-fi and restricted 4G) may prevent the connection — switch networks in that case.
 
 ## How it works
 WebRTC signaling via [PeerJS Cloud](https://peerjs.com) (it only introduces the browsers); audio/video/chat travel directly between participants (Google STUN). Nothing is recorded: the room vanishes when the call ends.
 
-Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Made by [lucsdevgg](https://github.com/lucsdevgg)
 
 ## Real testing
 The static suite runs on CI (badge above). The **2-browser e2e** validates connection, two-way media and chat in both directions:
