@@ -15,7 +15,7 @@ global.navigator = global.navigator || {}; global.navigator.mediaDevices = globa
 
 let dom = null, doc = null;
 try {
-  dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://lucasgabrieldevgg.github.io/callchat/' });
+  dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://lucsdevgg.github.io/callchat/' });
   doc = dom.window.document;
 } catch (e) { console.log('CRASH: ' + e.message); }
 
@@ -23,7 +23,8 @@ console.log('\n📞 suíte CallChat\n');
 
 /* carregamento */
 t('index.html carrega no jsdom sem crash', !!dom);
-t('título "chamadas no navegador, sem login"', /sem login/.test(doc ? doc.title : ''));
+t('título EN default "browser calls, no login"', /no login/.test(doc ? doc.title : ''));
+t('html lang="en" default (inglês é o original)', /<html lang="en">/.test(html));
 t('PeerJS carregado do CDN', /peerjs@[\d.]+\/dist\/peerjs/.test(html));
 
 /* estrutura */
@@ -41,7 +42,7 @@ t('fallback: convidado vira host após timeout (auto-organização)', /entrar\(s
 t('unavailable-id: vira convidado (sala já tem dono)', /unavailable-id'&&criando/.test(html));
 
 /* privacidade e identidade */
-t('P2P: sem servidor de mídia próprio (só sinalização PeerJS)', /Mídia e chat vão DIRETO entre navegadores/.test(html));
+t('P2P: sem servidor de mídia próprio (só sinalização PeerJS)', /Media and chat go STRAIGHT between browsers/.test(html));
 t('nome salvo só no navegador (localStorage)', /store\.set\('cc_nome'/.test(html));
 t('prefers-reduced-motion respeitado', /prefers-reduced-motion/.test(html));
 t('sem segredo no código', !/ghp_[A-Za-z0-9]{20,}|sk-or-v1-|sk-ant-|vcp_[A-Za-z0-9]{20,}/.test(html));
@@ -55,15 +56,15 @@ t('fonte própria: Space Grotesk', html.includes('Space+Grotesk'));
 t('números em mono: IBM Plex Mono', html.includes('IBM+Plex+Mono'));
 t('--bad definida (dot offline visível)', /--bad:#/.test(html));
 t('parar de compartilhar NÃO recarrega a página', html.includes('voltarCamera') && !html.includes('location.reload'));
-t('guarda honesta pra participante só-áudio', html.includes('só-áudio'));
+t('guarda honesta pra participante só-áudio (EN+PT)', html.includes('audio-only') && html.includes('só-áudio'));
 
 /* ═══ v1.5 — IA local de legendas, estado, mão, cfg, badge ═══ */
 t('legendas com IA local: transformers.js no navegador', html.includes('@xenova/transformers'));
 t('modelo Whisper local (tiny/base)', html.includes('Xenova/whisper-tiny') && html.includes('Xenova/whisper-base'));
 t('captura de áudio pra IA (onaudioprocess → PCM)', html.includes('onaudioprocess') && html.includes('transcribe'));
-t('idioma pt nas legendas IA', html.includes("language:'portuguese'"));
+t('idioma das legendas IA segue a UI (portuguese/english)', html.includes("LANG==='pt-BR'?'portuguese':'english'"));
 t('fallback Web Speech preservado', html.includes('webkitSpeechRecognition'));
-t('badge de mic mudo no tile', html.includes('🔇 mudo'));
+t('badge de mic mudo no tile (EN+PT)', html.includes('🔇 muted') && html.includes('🔇 mudo'));
 t('badge de cam off no tile', html.includes('📷 off'));
 t('estado de mic/cam broadcast na rede', /t:'estado'/.test(html));
 t('botão próprio de ✋ na barra', html.includes('id="c-mao"'));
@@ -86,6 +87,15 @@ t('foco visível por teclado (:focus-visible âmbar)', html.includes(':focus-vis
 t('scrollbar temático (Firefox + WebKit)', html.includes('scrollbar-color') && html.includes('::-webkit-scrollbar-thumb'));
 t('placeholders com contraste suficiente', html.includes('::placeholder{color:rgba(233,236,231,.45)}'));
 t('meta description presente', html.includes('<meta name="description"'));
+
+/* ═══ i18n — EN default, picker, persistência (detalhe em cc_i18n_test.cjs) ═══ */
+t('i18n: persistência em callchat-lang', html.includes("store.get('callchat-lang')") && html.includes("store.set('callchat-lang'"));
+t('i18n: picker na primeira abertura, English pré-selecionado', html.includes('id="lang-picker"') && html.includes('id="lang-en" type="button" role="radio" aria-checked="true"'));
+t('i18n: fechar o picker = English', html.includes("$('#lang-close').onclick=()=>fechaPicker('en')"));
+t('i18n: nomes English / Português (BR)', html.includes('<b>English</b>') && html.includes('<b>Português (BR)</b>'));
+t('i18n: botão de idioma no header em fluxo normal (sem absolute)', html.includes('class="header-actions"') && !/\.langbtn\{[^}]*position:absolute/.test(html));
+t('i18n: chaves de dados antigas preservadas (cc_nome/cc_cfg/?sala=)', html.includes("'cc_nome'") && html.includes("'cc_cfg'") && html.includes('?sala='));
+t('sem usuário antigo no app (só lucsdevgg)', !html.includes('lucasgabriel' + 'devgg'));
 
 console.log('\n══════════════════════════');
 console.log(`RESULTADO: ${ok} ✓ / ${fail} ✗ ${fail === 0 ? '— CALLCHAT ÍNTEGRO 📞' : '— HÁ REGRESSÕES!'}`);

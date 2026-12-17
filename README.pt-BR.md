@@ -16,6 +16,7 @@
 - Até ~6 pessoas por sala (mesh)
 - "Login" opcional: só o nome salvo no seu navegador — nada vai pra servidor
 - Grátis: sinalização pelo cloud público do PeerJS, mídia 100% P2P
+- **Inglês por padrão, Português (BR) incluído** — seletor de idioma na primeira abertura, troca quando quiser no topo (salvo no navegador)
 
 ## Usar
 Abra **https://lucsdevgg.github.io/callchat**, toque em *Criar chamada* e manda o link.
@@ -32,6 +33,8 @@ A suíte estática roda no CI (badge acima). O **e2e de 2 navegadores** valida c
 ```bash
 npm ci
 npx playwright install chromium
+npm run e2e:local   # 2 contextos, mídia fake, WebRTC real, sinalização local — offline
+# ou, contra o cloud real do PeerJS:
 python3 -m http.server 8091 &   # na pasta do repo
 npm run e2e
 ```

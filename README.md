@@ -8,7 +8,7 @@
 
 [![tests](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/callchat/actions/workflows/ci.yml)
 
-- Create the room and share the link (`?room=CODE`)
+- Create the room and share the link (`?sala=CODE`)
 - P2P voice + video (WebRTC) — the conversation goes straight from browser to browser
 - Screen sharing · in-call chat (P2P channel, never recorded) with an **unread badge**
 - **Live captions with LOCAL AI** — Whisper (transformers.js) runs entirely in your browser after a one-time download; nothing is sent anywhere. Fallback: browser speech (Chrome/Edge). The host can turn **collective transcription** (everything said, with each speaker's name) on/off for everyone in settings
@@ -16,6 +16,7 @@
 - Up to ~6 people per room (mesh)
 - Optional "login": just a name saved in your browser — nothing goes to a server
 - Free: signaling via PeerJS public cloud, media 100% P2P
+- **English by default, Português (BR) included** — language picker on first open, switch anytime in the header (saved in your browser)
 
 ## Try it
 Open **https://lucsdevgg.github.io/callchat**, hit *Create call* and share the link.
@@ -33,6 +34,8 @@ The static suite runs on CI (badge above). The **2-browser e2e** validates conne
 ```bash
 npm ci
 npx playwright install chromium
+npm run e2e:local   # 2 contexts, fake media, real WebRTC, local signaling — offline
+# or, against the real PeerJS cloud:
 python3 -m http.server 8091 &   # from the repo folder
 npm run e2e
 ```

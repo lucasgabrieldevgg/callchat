@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101214">
-<title>CallChat — chamadas no navegador, sem login</title>
-<meta name="description" content="Chamadas de voz e vídeo direto no navegador, sem login e sem instalar nada — P2P, com chat, emojis, tela compartilhada e legendas ao vivo com IA local e grátis.">
+<title>CallChat — browser calls, no login</title>
+<meta name="description" content="Voice and video calls right in the browser — no login, nothing to install. P2P, with chat, emojis, screen sharing and free live captions from local AI.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,39 +129,60 @@ input[type=text]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,1
 .cfg-opt:disabled{opacity:.5;cursor:not-allowed}
 .cfg-note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:10px}
 .cfg-fechar{width:100%;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:9px;font-weight:800;font-size:12.5px}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.langbtn{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;color:var(--tx-suave);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:border .15s,background .15s}
+.langbtn:hover{border-color:var(--brand);background:var(--bg3)}
+#lang-picker{position:fixed;inset:0;z-index:30;background:rgba(8,9,11,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.lang-card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:28px;max-width:400px;width:100%;box-shadow:0 22px 54px rgba(0,0,0,.55);position:relative}
+.lang-card h2{font-size:22px;line-height:1.2;margin-bottom:6px;color:#f3f5f0}
+.lang-card .lang-sub{color:var(--muted);font-size:13.5px;line-height:1.5;margin-bottom:18px}
+.lang-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:11px;background:var(--bg3);border:1px solid var(--line);font-size:15px;display:flex;align-items:center;justify-content:center}
+.lang-opts{display:grid;gap:10px;margin-bottom:18px}
+.lang-opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg3);border:2px solid var(--line);border-radius:16px;padding:15px 16px;transition:border .15s,background .15s;width:100%}
+.lang-opt:hover{border-color:rgba(255,176,32,.55)}
+.lang-opt[aria-checked="true"]{border-color:var(--brand);background:rgba(255,176,32,.1)}
+.lang-opt .lang-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);flex:none;display:flex;align-items:center;justify-content:center}
+.lang-opt[aria-checked="true"] .lang-radio{border-color:var(--brand)}
+.lang-opt[aria-checked="true"] .lang-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.lang-opt b{display:block;font-size:15.5px}
+.lang-opt small{color:var(--muted);font-size:12px}
+.lang-continue{width:100%;padding:14px 16px;border-radius:16px;font-weight:800;background:var(--brand);color:#231703;font-size:15px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="logo">📞</span> CallChat <small>· sem login · <b>v1.5</b></small></div>
-  <span class="cepill"><span class="dot" id="dot-net"></span> <span id="cep-txt">online</span></span>
+  <div class="brand"><span class="logo">📞</span> CallChat <small>· <span data-i18n="brandTag">no login</span> · <b>v1.5</b></small></div>
+  <div class="header-actions">
+    <button class="langbtn" id="b-lang" type="button" aria-label="Language: English. Change language">🌐 EN</button>
+    <span class="cepill"><span class="dot" id="dot-net"></span> <span id="cep-txt">online</span></span>
+  </div>
 </header>
 
 <main>
   <section id="home">
     <div class="sheet">
-      <div class="badges"><span>✅ sem login</span><span>🔒 P2P — nada gravado</span><span>🆓 grátis</span><span>👥 até ~6 pessoas</span></div>
-      <h1>Chamada direto do navegador</h1>
-      <p class="sub">Voz, vídeo, tela, chat, emojis e legendas ao vivo — sem instalar nada. Crie a sala, compartilhe o link e converse: a conversa vai direto de navegador pra navegador.</p>
-      <label>Seu nome na chamada (opcional)</label>
-      <input type="text" id="in-nome" maxlength="24" placeholder="ex.: Ana, Zé, anônimo…">
+      <div class="badges"><span data-i18n="badgeNoLogin">✅ no login</span><span data-i18n="badgeP2P">🔒 P2P — nothing recorded</span><span data-i18n="badgeFree">🆓 free</span><span data-i18n="badgePeople">👥 up to ~6 people</span></div>
+      <h1 data-i18n="h1">Calls right from your browser</h1>
+      <p class="sub" data-i18n="sub">Voice, video, screen, chat, emojis and live captions — nothing to install. Create the room, share the link and talk: the conversation goes straight from browser to browser.</p>
+      <label for="in-nome" data-i18n="nameLabel">Your name in the call (optional)</label>
+      <input type="text" id="in-nome" maxlength="24" placeholder="e.g. Ana, Joe, anonymous…" data-i18n-ph="namePh">
       <div class="row">
-        <button class="btn primary" id="b-criar">🎙️ Criar chamada</button>
+        <button class="btn primary" id="b-criar" data-i18n="create">🎙️ Create call</button>
       </div>
-      <div class="divisor">ou entre com um convite</div>
-      <label>Link ou código da sala</label>
-      <input type="text" id="in-sala" placeholder="cole o link ou o código (ex.: K7Q2XA)">
+      <div class="divisor" data-i18n="orInvite">or join with an invite</div>
+      <label for="in-sala" data-i18n="roomLabel">Room link or code</label>
+      <input type="text" id="in-sala" placeholder="paste the link or the code (e.g. K7Q2XA)" data-i18n-ph="roomPh">
       <div class="row">
-        <button class="btn" id="b-entrar">🚪 Entrar na chamada</button>
+        <button class="btn" id="b-entrar" data-i18n="join">🚪 Join the call</button>
       </div>
       <div class="passos">
-        <div><b>1️⃣</b>Crie a sala e copie o link</div>
-        <div><b>2️⃣</b>Mande pro pessoal (WhatsApp, etc.)</div>
-        <div><b>3️⃣</b>Quem abre o link entra na hora</div>
+        <div><b>1️⃣</b><span data-i18n="step1">Create the room and copy the link</span></div>
+        <div><b>2️⃣</b><span data-i18n="step2">Send it to your people (WhatsApp, etc.)</span></div>
+        <div><b>3️⃣</b><span data-i18n="step3">Whoever opens the link joins right away</span></div>
       </div>
-      <p class="hint">Seu nome fica salvo <b>só neste navegador</b> (login opcional). A sala deixa de existir quando a chamada acaba.</p>
-      <div class="aviso" id="av-net">⚠️ Não deu pra abrir a chamada — sua rede pode bloquear conexões P2P (comum em wi-fi de trabalho/escola ou 4G restrito). Tente outra rede ou dados móveis.</div>
+      <p class="hint" data-i18n-html="hint">Your name is saved <b>only in this browser</b> (optional login). The room stops existing when the call ends.</p>
+      <div class="aviso" id="av-net" data-i18n="netWarn">⚠️ Could not open the call — your network may block P2P connections (common on work/school wi-fi or restricted mobile data). Try another network or mobile data.</div>
     </div>
   </section>
 
@@ -172,7 +193,7 @@ input[type=text]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,1
         <span class="pill">⏱️ <b id="duracao">00:00</b></span>
         <span class="pill" id="p-sala"># —</span>
       </div>
-      <button class="copiar" id="b-copiar">🔗 Copiar convite</button>
+      <button class="copiar" id="b-copiar" data-i18n="copyInvite">🔗 Copy invite</button>
     </div>
     <div class="gridvid" id="grid"></div>
   </section>
@@ -184,67 +205,221 @@ input[type=text]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,1
 
 <div class="controles" id="barra" hidden>
   <div class="barra">
-    <button class="ctl" id="c-mic" title="microfone liga/desliga">🎤</button>
-    <button class="ctl" id="c-cam" title="câmera liga/desliga">📹</button>
-    <button class="ctl" id="c-tela" title="compartilhar tela">📺</button>
-    <button class="ctl" id="c-mao" title="levantar/abaixar a mão">✋</button>
-    <button class="ctl" id="c-emoji" title="reações com emoji">😀</button>
-    <button class="ctl" id="c-cc" title="legendas ao vivo — IA local (minha fala)">📝</button>
-    <button class="ctl" id="c-chat" title="chat e transcrição">💬<span id="badge-chat" hidden>0</span></button>
-    <button class="ctl" id="c-cfg" title="configurações da chamada">⚙️</button>
-    <button class="ctl sair" id="c-sair" title="sair da chamada">📞</button>
+    <button class="ctl" id="c-mic" title="microphone on/off" aria-label="microphone on/off" data-i18n-title="tMic">🎤</button>
+    <button class="ctl" id="c-cam" title="camera on/off" aria-label="camera on/off" data-i18n-title="tCam">📹</button>
+    <button class="ctl" id="c-tela" title="share screen" aria-label="share screen" data-i18n-title="tScreen">📺</button>
+    <button class="ctl" id="c-mao" title="raise/lower hand" aria-label="raise/lower hand" data-i18n-title="tHand">✋</button>
+    <button class="ctl" id="c-emoji" title="emoji reactions" aria-label="emoji reactions" data-i18n-title="tEmoji">😀</button>
+    <button class="ctl" id="c-cc" title="live captions — local AI (my speech)" aria-label="live captions — local AI (my speech)" data-i18n-title="tCC">📝</button>
+    <button class="ctl" id="c-chat" title="chat and transcript" aria-label="chat and transcript" data-i18n-title="tChat">💬<span id="badge-chat" hidden>0</span></button>
+    <button class="ctl" id="c-cfg" title="call settings" aria-label="call settings" data-i18n-title="tCfg">⚙️</button>
+    <button class="ctl sair" id="c-sair" title="leave the call" aria-label="leave the call" data-i18n-title="tLeave">📞</button>
   </div>
 </div>
 
 <aside id="chat">
-  <div class="c_topo">CallChat <button class="vbtn" id="chat-fechar">✕</button></div>
+  <div class="c_topo">CallChat <button class="vbtn" id="chat-fechar" aria-label="Close chat" data-i18n-aria="closeChat">✕</button></div>
   <div class="ctabs">
-    <button class="ctab on" id="tab-msg">💬 Mensagens</button>
-    <button class="ctab" id="tab-tr">📝 Transcrição</button>
+    <button class="ctab on" id="tab-msg" data-i18n="tabMsg">💬 Messages</button>
+    <button class="ctab" id="tab-tr" data-i18n="tabTr">📝 Transcript</button>
   </div>
   <div class="cpan" id="pan-msg"></div>
   <div class="cpan" id="pan-tr" hidden style="color:var(--muted);font-size:13.5px;line-height:1.55"></div>
   <div class="c_form">
-    <input type="text" id="chat-in" maxlength="300" placeholder="mensagem…">
-    <button id="chat-send">➤</button>
+    <input type="text" id="chat-in" maxlength="300" placeholder="message…" data-i18n-ph="chatPh">
+    <button id="chat-send" aria-label="Send message" data-i18n-aria="sendMsg">➤</button>
   </div>
 </aside>
 <div id="cfg" hidden>
-  <div class="cfg-t">⚙️ Configurações da chamada</div>
+  <div class="cfg-t" data-i18n="cfgTitle">⚙️ Call settings</div>
   <div class="cfg-row">
-    <label class="cfg-l">Motor das legendas</label>
+    <span class="cfg-l" data-i18n="cfgEngine">Caption engine</span>
     <div class="cfg-opts">
-      <button class="cfg-opt on" id="m-ia">🧠 IA local <small>baixa 1×, roda no teu navegador</small></button>
-      <button class="cfg-opt" id="m-nav">🗣️ Voz do navegador <small>Chrome/Edge</small></button>
+      <button class="cfg-opt on" id="m-ia"><span data-i18n="cfgAI">🧠 Local AI</span> <small data-i18n="cfgAISub">downloads once, runs in your browser</small></button>
+      <button class="cfg-opt" id="m-nav"><span data-i18n="cfgBrowser">🗣️ Browser voice</span> <small>Chrome/Edge</small></button>
     </div>
   </div>
   <div class="cfg-row">
-    <label class="cfg-l">Modelo da IA</label>
+    <span class="cfg-l" data-i18n="cfgModel">AI model</span>
     <div class="cfg-opts">
-      <button class="cfg-opt on" id="md-tiny">⚡ Rápido <small>42 MB</small></button>
-      <button class="cfg-opt" id="md-base">🎯 Melhor <small>~110 MB</small></button>
+      <button class="cfg-opt on" id="md-tiny"><span data-i18n="cfgFast">⚡ Fast</span> <small>42 MB</small></button>
+      <button class="cfg-opt" id="md-base"><span data-i18n="cfgBetter">🎯 Better</span> <small>~110 MB</small></button>
     </div>
   </div>
   <div class="cfg-row">
-    <label class="cfg-l">Transcrição coletiva <small id="cfg-tr-note">(tudo que for falado, com nome de quem disse)</small></label>
-    <button class="cfg-opt on" id="cfg-tr">📝 LIGADA</button>
+    <span class="cfg-l"><span data-i18n="cfgCollective">Collective transcript</span> <small id="cfg-tr-note" data-i18n="cfgCollectiveNote">(everything said, with each speaker's name)</small></span>
+    <button class="cfg-opt on" id="cfg-tr">📝 ON</button>
   </div>
   <div class="cfg-note" id="cfg-host-note"></div>
-  <button class="cfg-fechar" id="cfg-fechar">fechar</button>
+  <button class="cfg-fechar" id="cfg-fechar" data-i18n="close">close</button>
 </div>
-<div class="toast" id="toast"></div>
+<div id="lang-picker" hidden>
+  <div class="lang-card" role="dialog" aria-modal="true" aria-labelledby="lang-title" aria-describedby="lang-sub">
+    <button class="lang-close" id="lang-close" type="button" aria-label="Close — continue in English">✕</button>
+    <h2 id="lang-title">Choose your language</h2>
+    <p class="lang-sub" id="lang-sub">Pick the language for CallChat. You can change it anytime in the header.</p>
+    <div class="lang-opts" role="radiogroup" aria-labelledby="lang-title">
+      <button class="lang-opt" id="lang-en" type="button" role="radio" aria-checked="true" data-lang="en">
+        <span class="lang-radio" aria-hidden="true"></span>
+        <span><b>English</b><small id="lang-en-sub">Default language</small></span>
+      </button>
+      <button class="lang-opt" id="lang-pt" type="button" role="radio" aria-checked="false" data-lang="pt-BR">
+        <span class="lang-radio" aria-hidden="true"></span>
+        <span><b>Português (BR)</b><small id="lang-pt-sub">Brazilian Portuguese</small></span>
+      </button>
+    </div>
+    <button class="lang-continue" id="lang-continue" type="button">Continue</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
 /* ═══════════ CallChat v2 — WebRTC P2P via PeerJS.
-   Mídia e chat vão DIRETO entre navegadores; o cloud do PeerJS só faz a
-   sinalização inicial. Extras Meet-like: reações emoji, ✋ mão levantada,
-   legendas ao vivo (Web Speech API, mic local → P2P), tela cheia, pin,
-   brilho de quem fala (WebAudio). Login opcional = nome no localStorage. ═══════════ */
+   Media and chat go STRAIGHT between browsers; the PeerJS cloud only does the
+   initial signaling. Meet-like extras: emoji reactions, ✋ raised hand,
+   live captions (local Whisper AI / Web Speech, local mic → P2P), full screen, pin,
+   speaking glow (WebAudio). Optional login = name in localStorage. ═══════════ */
 const $=s=>document.querySelector(s);
 const PREFIXO='callchat-v1-';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},
              set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ═══ i18n — English is the original/default; pt-BR is a full option.
+   Choice persists in localStorage 'callchat-lang'. First open (no saved
+   choice) shows the picker with English pre-selected; closing it = English. ═══ */
+const I18N={
+en:{docTitle:'CallChat — browser calls, no login',
+ metaDesc:'Voice and video calls right in the browser — no login, nothing to install. P2P, with chat, emojis, screen sharing and free live captions from local AI.',
+ brandTag:'no login',online:'online',offline:'no connection',
+ badgeNoLogin:'✅ no login',badgeP2P:'🔒 P2P — nothing recorded',badgeFree:'🆓 free',badgePeople:'👥 up to ~6 people',
+ h1:'Calls right from your browser',
+ sub:'Voice, video, screen, chat, emojis and live captions — nothing to install. Create the room, share the link and talk: the conversation goes straight from browser to browser.',
+ nameLabel:'Your name in the call (optional)',namePh:'e.g. Ana, Joe, anonymous…',create:'🎙️ Create call',
+ orInvite:'or join with an invite',roomLabel:'Room link or code',roomPh:'paste the link or the code (e.g. K7Q2XA)',join:'🚪 Join the call',
+ step1:'Create the room and copy the link',step2:'Send it to your people (WhatsApp, etc.)',step3:'Whoever opens the link joins right away',
+ hint:'Your name is saved <b>only in this browser</b> (optional login). The room stops existing when the call ends.',
+ netWarn:'⚠️ Could not open the call — your network may block P2P connections (common on work/school wi-fi or restricted mobile data). Try another network or mobile data.',
+ copyInvite:'🔗 Copy invite',
+ tMic:'microphone on/off',tCam:'camera on/off',tScreen:'share screen',tHand:'raise/lower hand',tEmoji:'emoji reactions',
+ tCC:'live captions — local AI (my speech)',tChat:'chat and transcript',tCfg:'call settings',tLeave:'leave the call',
+ closeChat:'Close chat',tabMsg:'💬 Messages',tabTr:'📝 Transcript',chatPh:'message…',sendMsg:'Send message',
+ cfgTitle:'⚙️ Call settings',cfgEngine:'Caption engine',cfgAI:'🧠 Local AI',cfgAISub:'downloads once, runs in your browser',
+ cfgBrowser:'🗣️ Browser voice',cfgModel:'AI model',cfgFast:'⚡ Fast',cfgBetter:'🎯 Better',
+ cfgCollective:'Collective transcript',cfgCollectiveNote:'(everything said, with each speaker\'s name)',
+ cfgOn:'📝 ON',cfgOff:'📝 OFF',close:'close',
+ cfgHostNoteGuest:'The collective transcript is set by the host — everyone gets the same setting.',
+ cfgHostNoteHost:'You are the host: this switch sets the transcript for EVERYONE in the call.',
+ langBtn:'🌐 EN',langBtnAria:'Language: English. Change language',
+ pickerTitle:'Choose your language',pickerSub:'Pick the language for CallChat. You can change it anytime in the header.',
+ pickerCloseAria:'Close — continue in English',pickerContinue:'Continue',
+ langEnSub:'Default language',langPtSub:'Brazilian Portuguese',
+ person:'person',you:'you',guest:'Guest',muted:'🔇 muted',camOff:'📷 off',handRaised:'✋ hand raised',
+ fullscreen:'full screen',pin:'pin / highlight',fsUnsupported:'Full screen is not supported here',
+ pinned:'📌 Highlighted — double-click or 📌 again to go back',emojiSent:'sent',
+ noCamVoice:'No camera — joining with voice only 🎤',noMicCam:'No mic/camera — joining just to listen 👂',
+ aiDownloading:'⬇️ Downloading the caption AI (once only — it stays saved in your browser)…',
+ aiProgress:'⬇️ Caption AI… {n}%',aiReady:'🧠 Caption AI ready — runs 100% in your browser',
+ aiChunkFail:'⚠️ The AI missed a chunk — carrying on',
+ captionsOnAI:'📝 Local-AI captions on — what you say shows up for everyone',
+ aiFailFallback:'Local AI failed — trying the browser voice…',
+ captionsUnsupported:'Your browser does not support voice captions (try Chrome/Edge, or use the local AI)',
+ captionsOnBrowser:'📝 Captions on (browser voice)',noMicCaptions:'No microphone — no captions',
+ ccFail:'Could not turn captions on',newMsgFrom:'💬 new message from {name}',
+ trOnByHost:'📝 Collective transcript turned ON by the host',trOffByHost:'📝 Collective transcript turned off by the host',
+ created:'🎙️ Call created! Copy the link and send it to your people.',joined:'👋 You joined the call',left:'👋 You left the call',
+ noMic:'No microphone',noCam:'No camera',backToCam:'📹 Back to the camera',backToCamFail:'Could not go back to the camera — use the 📹 button',
+ screenUnsupported:'Your browser does not support screen sharing',
+ screenAudioOnly:'⚠️ {n} audio-only person(s) do not receive the screen (P2P without renegotiation)',
+ screenEnded:'Screen sharing ended',screenSharing:'📺 Screen is being shared',
+ handUp:'✋ Hand raised',handDown:'Hand lowered',modelNext:'New model applies next time you turn captions on',
+ copyOk:'🔗 Link copied — send it to your people!',copyPrompt:'Copy the invite link:',
+ pasteRoom:'Paste the room link or code',joinFail:'⚠️ Could not join — try again',
+ moduleFail:'Call module did not load — reload the page',networkBlock:'Network blocking calls',
+ youCaption:'you',youTranscript:'you (caption sent)'},
+'pt-BR':{docTitle:'CallChat — chamadas no navegador, sem login',
+ metaDesc:'Chamadas de voz e vídeo direto no navegador, sem login e sem instalar nada — P2P, com chat, emojis, tela compartilhada e legendas ao vivo com IA local e grátis.',
+ brandTag:'sem login',online:'online',offline:'sem conexão',
+ badgeNoLogin:'✅ sem login',badgeP2P:'🔒 P2P — nada gravado',badgeFree:'🆓 grátis',badgePeople:'👥 até ~6 pessoas',
+ h1:'Chamada direto do navegador',
+ sub:'Voz, vídeo, tela, chat, emojis e legendas ao vivo — sem instalar nada. Crie a sala, compartilhe o link e converse: a conversa vai direto de navegador pra navegador.',
+ nameLabel:'Seu nome na chamada (opcional)',namePh:'ex.: Ana, Zé, anônimo…',create:'🎙️ Criar chamada',
+ orInvite:'ou entre com um convite',roomLabel:'Link ou código da sala',roomPh:'cole o link ou o código (ex.: K7Q2XA)',join:'🚪 Entrar na chamada',
+ step1:'Crie a sala e copie o link',step2:'Mande pro pessoal (WhatsApp, etc.)',step3:'Quem abre o link entra na hora',
+ hint:'Seu nome fica salvo <b>só neste navegador</b> (login opcional). A sala deixa de existir quando a chamada acaba.',
+ netWarn:'⚠️ Não deu pra abrir a chamada — sua rede pode bloquear conexões P2P (comum em wi-fi de trabalho/escola ou 4G restrito). Tente outra rede ou dados móveis.',
+ copyInvite:'🔗 Copiar convite',
+ tMic:'microfone liga/desliga',tCam:'câmera liga/desliga',tScreen:'compartilhar tela',tHand:'levantar/abaixar a mão',tEmoji:'reações com emoji',
+ tCC:'legendas ao vivo — IA local (minha fala)',tChat:'chat e transcrição',tCfg:'configurações da chamada',tLeave:'sair da chamada',
+ closeChat:'Fechar chat',tabMsg:'💬 Mensagens',tabTr:'📝 Transcrição',chatPh:'mensagem…',sendMsg:'Enviar mensagem',
+ cfgTitle:'⚙️ Configurações da chamada',cfgEngine:'Motor das legendas',cfgAI:'🧠 IA local',cfgAISub:'baixa 1×, roda no teu navegador',
+ cfgBrowser:'🗣️ Voz do navegador',cfgModel:'Modelo da IA',cfgFast:'⚡ Rápido',cfgBetter:'🎯 Melhor',
+ cfgCollective:'Transcrição coletiva',cfgCollectiveNote:'(tudo que for falado, com nome de quem disse)',
+ cfgOn:'📝 LIGADA',cfgOff:'📝 DESLIGADA',close:'fechar',
+ cfgHostNoteGuest:'A transcrição coletiva é definida pelo anfitrião — todo mundo recebe a mesma configuração.',
+ cfgHostNoteHost:'Você é o anfitrião: esse botão define a transcrição pra TODOS na chamada.',
+ langBtn:'🌐 PT',langBtnAria:'Idioma: Português (BR). Trocar idioma',
+ pickerTitle:'Escolha seu idioma',pickerSub:'Escolha o idioma do CallChat. Dá pra trocar quando quiser no topo da página.',
+ pickerCloseAria:'Fechar — continuar em inglês',pickerContinue:'Continuar',
+ langEnSub:'Idioma padrão',langPtSub:'Português brasileiro',
+ person:'pessoa',you:'você',guest:'Convidado',muted:'🔇 mudo',camOff:'📷 off',handRaised:'✋ mão levantada',
+ fullscreen:'tela cheia',pin:'pinar/destacar',fsUnsupported:'Tela cheia não suportada aqui',
+ pinned:'📌 Destacado — duplo clique ou 📌 de novo pra voltar',emojiSent:'enviado',
+ noCamVoice:'Sem câmera — entrando só com voz 🎤',noMicCam:'Sem mic/câmera — entrando só pra ouvir 👂',
+ aiDownloading:'⬇️ Baixando a IA das legendas (uma vez só — fica guardada no navegador)…',
+ aiProgress:'⬇️ IA das legendas… {n}%',aiReady:'🧠 IA das legendas pronta — roda 100% no teu navegador',
+ aiChunkFail:'⚠️ A IA falhou num trecho — seguindo',
+ captionsOnAI:'📝 Legendas com IA LOCAL ligadas — o que você falar aparece pra todos',
+ aiFailFallback:'IA local falhou — tentando a voz do navegador…',
+ captionsUnsupported:'Seu navegador não suporta legendas de voz (tente Chrome/Edge, ou use a IA local)',
+ captionsOnBrowser:'📝 Legendas ligadas (voz do navegador)',noMicCaptions:'Sem microfone — sem legendas',
+ ccFail:'Não deu pra ligar as legendas',newMsgFrom:'💬 nova mensagem de {name}',
+ trOnByHost:'📝 Transcrição coletiva LIGADA pelo anfitrião',trOffByHost:'📝 Transcrição coletiva desligada pelo anfitrião',
+ created:'🎙️ Chamada criada! Copie o link e manda pras pessoas.',joined:'👋 Você entrou na chamada',left:'👋 Você saiu da chamada',
+ noMic:'Sem microfone',noCam:'Sem câmera',backToCam:'📹 De volta à câmera',backToCamFail:'Não deu pra voltar à câmera — use o botão 📹',
+ screenUnsupported:'Seu navegador não suporta compartilhar tela',
+ screenAudioOnly:'⚠️ {n} pessoa(s) só-áudio não recebem a tela (P2P sem renegociação)',
+ screenEnded:'Compartilhamento encerrado',screenSharing:'📺 Tela sendo compartilhada',
+ handUp:'✋ Mão levantada',handDown:'Mão abaixada',modelNext:'Modelo novo vale na próxima vez que ligar as legendas',
+ copyOk:'🔗 Link copiado — manda pras pessoas!',copyPrompt:'Copie o link do convite:',
+ pasteRoom:'Cole o link ou o código da sala',joinFail:'⚠️ Não deu pra entrar — tenta de novo',
+ moduleFail:'Módulo de chamadas não carregou — recarrega a página',networkBlock:'Rede bloqueando chamadas',
+ youCaption:'você',youTranscript:'você (legenda enviada)'}
+};
+let LANG=store.get('callchat-lang')==='pt-BR'?'pt-BR':'en';
+const LANG_SAVED=!!store.get('callchat-lang');
+function t(k,vars){ let v=(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+  if(vars) for(const x in vars) v=v.replace('{'+x+'}',vars[x]); return v; }
+/* nomes-fallback vindos de outro navegador/versão viram o fallback do MEU idioma */
+function nomeLocal(n){ if(!n||n==='pessoa'||n==='person') return t('person');
+  if(n==='Convidado'||n==='Guest') return t('guest'); if(n==='você'||n==='you') return t('you'); return n; }
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.title=t('docTitle');
+  const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',t('metaDesc'));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{ const v=t(el.dataset.i18nTitle); el.title=v; el.setAttribute('aria-label',v); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label',t(el.dataset.i18nAria)); });
+  const bl=$('#b-lang'); bl.textContent=t('langBtn'); bl.setAttribute('aria-label',t('langBtnAria'));
+  $('#cep-txt').textContent=navigator.onLine===false?t('offline'):t('online');
+  /* picker acompanha o idioma pré-visualizado */
+  $('#lang-title').textContent=t('pickerTitle');
+  $('#lang-sub').textContent=t('pickerSub');
+  $('#lang-close').setAttribute('aria-label',t('pickerCloseAria'));
+  $('#lang-continue').textContent=t('pickerContinue');
+  $('#lang-en-sub').textContent=t('langEnSub');
+  $('#lang-pt-sub').textContent=t('langPtSub');
+  document.querySelectorAll('.lang-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.lang===LANG)));
+  /* superfícies dinâmicas já na tela */
+  if(typeof pintaCfg==='function') pintaCfg();
+  document.querySelectorAll('.badge-mao').forEach(m=>m.textContent=t('handRaised'));
+  document.querySelectorAll('.vnome').forEach(el=>{ el.textContent=nomeLocal(el.textContent); });
+  document.querySelectorAll('.m.eu .q').forEach(el=>el.textContent=t('you'));
+  if(typeof renderEstado==='function'){ renderEstado('eu'); for(const id of PAR.keys()) renderEstado(id); }
+}
+function setLang(l,save){ LANG=l==='pt-BR'?'pt-BR':'en'; if(save!==false) store.set('callchat-lang',LANG); applyLang(); }
+
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000);}
 function idSala(){const abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const a=new Uint8Array(6);crypto.getRandomValues(a);for(const x of a)s+=abc[x%abc.length];return s;}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -262,8 +437,8 @@ function salvaCFG(){ store.set('cc_cfg',JSON.stringify(CFG)); }
 let EU_SOU_HOST=false, NAO_LIDAS=0, ESTADO={mic:true,cam:true};
 $('#in-nome').value=NOME;
 
-function netOk(){ $('#dot-net').classList.add('on'); $('#cep-txt').textContent='online'; }
-function netRuim(){ $('#dot-net').classList.remove('on'); $('#cep-txt').textContent='sem conexão'; }
+function netOk(){ $('#dot-net').classList.add('on'); $('#cep-txt').textContent=t('online'); }
+function netRuim(){ $('#dot-net').classList.remove('on'); $('#cep-txt').textContent=t('offline'); }
 addEventListener('online',netOk); addEventListener('offline',netRuim);
 if(navigator.onLine===false) netRuim(); else netOk();
 
@@ -271,8 +446,8 @@ async function pegarMidia(){
   if(STREAM) return STREAM;
   try{ STREAM=await navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:1280},height:{ideal:720}}}); }
   catch(e){
-    try{ STREAM=await navigator.mediaDevices.getUserMedia({audio:true}); toast('Sem câmera — entrando só com voz 🎤'); }
-    catch(e2){ STREAM=new MediaStream(); toast('Sem mic/câmera — entrando só pra ouvir 👂'); }
+    try{ STREAM=await navigator.mediaDevices.getUserMedia({audio:true}); toast(t('noCamVoice')); }
+    catch(e2){ STREAM=new MediaStream(); toast(t('noMicCam')); }
   }
   return STREAM;
 }
@@ -283,11 +458,11 @@ function caixaVideo(id,nome,eu){
   const d=document.createElement('div'); d.className='vbox'; d.id='v-'+id;
   const v=document.createElement('video'); v.autoplay=true; v.playsInline=true; if(eu)v.muted=true;
   const info=document.createElement('div'); info.className='vinfo';
-  info.innerHTML='<span class="avatar">'+esc(inicial(nome))+'</span><span class="vnome">'+esc(nome||'pessoa')+'</span>';
+  info.innerHTML='<span class="avatar">'+esc(inicial(nomeLocal(nome)))+'</span><span class="vnome">'+esc(nomeLocal(nome))+'</span>';
   const vb=document.createElement('div'); vb.className='vbotoes';
-  const bFs=document.createElement('button'); bFs.className='vbtn'; bFs.textContent='⛶'; bFs.title='tela cheia';
-  bFs.onclick=()=>{ if(document.fullscreenElement){document.exitFullscreen();return;} (d.requestFullscreen||d.webkitRequestFullscreen||function(){toast('Tela cheia não suportada aqui');}).call(d); };
-  const bPin=document.createElement('button'); bPin.className='vbtn'; bPin.textContent='📌'; bPin.title='pinar/destacar';
+  const bFs=document.createElement('button'); bFs.className='vbtn'; bFs.textContent='⛶'; bFs.title=t('fullscreen'); bFs.setAttribute('aria-label',t('fullscreen'));
+  bFs.onclick=()=>{ if(document.fullscreenElement){document.exitFullscreen();return;} (d.requestFullscreen||d.webkitRequestFullscreen||function(){toast(t('fsUnsupported'));}).call(d); };
+  const bPin=document.createElement('button'); bPin.className='vbtn'; bPin.textContent='📌'; bPin.title=t('pin'); bPin.setAttribute('aria-label',t('pin'));
   bPin.onclick=()=>pinar(d);
   d.ondblclick=()=>pinar(d);
   vb.appendChild(bFs); vb.appendChild(bPin);
@@ -298,7 +473,7 @@ function caixaVideo(id,nome,eu){
 function pinar(box){
   const ja=box.classList.contains('pin');
   document.querySelectorAll('.vbox.pin').forEach(b=>b.classList.remove('pin'));
-  if(!ja){ box.classList.add('pin'); toast('📌 Destacado — duplo clique ou 📌 de novo pra voltar'); }
+  if(!ja){ box.classList.add('pin'); toast(t('pinned')); }
 }
 /* v1.5: badges de mic/cam desligado no tile */
 function renderEstado(id){
@@ -308,8 +483,8 @@ function renderEstado(id){
   let wrap=b.querySelector('.stwrap');
   if(!wrap){ wrap=document.createElement('span'); wrap.className='stwrap'; wrap.style.display='flex'; wrap.style.gap='4px'; wrap.style.marginLeft='auto'; b.querySelector('.vinfo').appendChild(wrap); }
   wrap.innerHTML='';
-  if(est.mic===false){ const s=document.createElement('span'); s.className='st'; s.textContent='🔇 mudo'; wrap.appendChild(s); }
-  if(est.cam===false){ const s=document.createElement('span'); s.className='st'; s.textContent='📷 off'; wrap.appendChild(s); }
+  if(est.mic===false){ const s=document.createElement('span'); s.className='st'; s.textContent=t('muted'); wrap.appendChild(s); }
+  if(est.cam===false){ const s=document.createElement('span'); s.className='st'; s.textContent=t('camOff'); wrap.appendChild(s); }
 }
 function setEstado(id,est){ const p=PAR.get(id); if(p) p.est=Object.assign({},p.est||{},est); if(id==='eu') ESTADO=Object.assign({},ESTADO,est); renderEstado(id); }
 function setNomeTile(id,nome){
@@ -317,8 +492,8 @@ function setNomeTile(id,nome){
      existiu, então os nomes trocados via ola/apresenta não apareciam NUNCA */
   const p=PAR.get(id);
   const el=p?(p.nomeEl||(p.ui&&p.ui.nomeEl)):null;
-  if(el) el.textContent=nome;
-  const b=document.getElementById('v-'+id); if(!p&&b) b.querySelector('.vnome').textContent=nome;
+  if(el) el.textContent=nomeLocal(nome);
+  const b=document.getElementById('v-'+id); if(!p&&b) b.querySelector('.vnome').textContent=nomeLocal(nome);
 }
 function conta(){ $('#n-pessoas').textContent=String(PAR.size+1); }
 function duracao(){ const s=Math.floor((Date.now()-T0)/1000); $('#duracao').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
@@ -347,7 +522,7 @@ function abaMsg(){ $('#pan-msg').hidden=false; $('#pan-tr').hidden=true; $('#tab
 function abaTr(){ $('#pan-tr').hidden=false; $('#pan-msg').hidden=true; $('#tab-tr').classList.add('on'); $('#tab-msg').classList.remove('on'); }
 function chatAdd(txt,de,eu){
   const d=document.createElement('div'); d.className='m '+(eu?'eu':'outro');
-  const q=document.createElement('span'); q.className='q'; q.textContent=eu?'você':(de||'pessoa');
+  const q=document.createElement('span'); q.className='q'; q.textContent=eu?t('you'):nomeLocal(de);
   d.appendChild(q); d.appendChild(document.createTextNode(txt));
   $('#pan-msg').appendChild(d); $('#pan-msg').scrollTop=99999;
   /* v1.5: badge de não lidas quando o chat está fechado */
@@ -360,14 +535,14 @@ function trAdd(de,txt,eu){
   const p=$('#pan-tr');
   if(p.hidden&&p.dataset.vazio!=='0'){ p.textContent=''; p.dataset.vazio='0'; }
   const d=document.createElement('div'); d.className='m fala';
-  d.innerHTML='<span class="q">🎙️ '+esc(eu?'você (legenda enviada)':(de||'pessoa'))+'</span>';
+  d.innerHTML='<span class="q">🎙️ '+esc(eu?t('youTranscript'):nomeLocal(de))+'</span>';
   d.appendChild(document.createTextNode(txt));
   p.appendChild(d); p.scrollTop=99999;
 }
 function chatSend(){
   const i=$('#chat-in'); const t=i.value.trim(); if(!t) return; i.value='';
   chatAdd(t,NOME,true);
-  difunde({t:'chat',de:NOME||'pessoa',txt:t});
+  difunde({t:'chat',de:NOME,txt:t});
 }
 function difunde(obj){ for(const x of PAR.values()) if(x.conn&&x.conn.open){ try{x.conn.send(obj);}catch(e){} } }
 
@@ -378,12 +553,12 @@ function voaEmoji(box,emoji,meu){
   box.appendChild(e); e.addEventListener('animationend',()=>e.remove());
   const b=document.createElement('span'); b.className='bolha'; b.textContent=emoji;
   box.appendChild(b); setTimeout(()=>b.remove(),2600);
-  if(meu) toast(emoji+' enviado');
+  if(meu) toast(emoji+' '+t('emojiSent'));
 }
 function setMao(id,on){
   const b=document.getElementById('v-'+id); if(!b) return;
   let m=b.querySelector('.badge-mao');
-  if(on&&!m){ m=document.createElement('span'); m.className='badge-mao'; m.textContent='✋ mão levantada'; b.appendChild(m); }
+  if(on&&!m){ m=document.createElement('span'); m.className='badge-mao'; m.textContent=t('handRaised'); b.appendChild(m); }
   if(!on&&m) m.remove();
 }
 
@@ -392,16 +567,16 @@ function setMao(id,on){
 let IA=null, IA_BUF=[], IA_OCUPADA=false, IA_CTX=null, IA_PROC=null;
 async function carregaIA(){
   if(IA&&IA.asr) return IA;
-  toast('⬇️ Baixando a IA das legendas (uma vez só — fica guardada no navegador)…');
+  toast(t('aiDownloading'));
   const mod=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
   mod.env.allowLocalModels=false;
   const nome=CFG.modelo==='base'?'Xenova/whisper-base':'Xenova/whisper-tiny';
   const asr=await mod.pipeline('automatic-speech-recognition',nome,{
     quantized:true,
-    progress_callback:p=>{ if(p.status==='progress'&&p.progress) toast('⬇️ IA das legendas… '+Math.round(p.progress)+'%'); }
+    progress_callback:p=>{ if(p.status==='progress'&&p.progress) toast(t('aiProgress',{n:Math.round(p.progress)})); }
   });
   IA={asr};
-  toast('🧠 IA das legendas pronta — roda 100% no teu navegador');
+  toast(t('aiReady'));
   return IA;
 }
 function concatPCM(blocos){
@@ -413,14 +588,14 @@ function concatPCM(blocos){
 async function transcreveIA(pcm){
   if(IA_OCUPADA) return; IA_OCUPADA=true;
   try{
-    const out=await IA.asr(pcm,{language:'portuguese',task:'transcribe'});
+    const out=await IA.asr(pcm,{language:LANG==='pt-BR'?'portuguese':'english',task:'transcribe'});
     const txt=(out&&out.text||'').trim();
     if(txt.length>1){
       captionLocal(txt,true);
-      difunde({t:'fala',de:NOME||'pessoa',txt});
+      difunde({t:'fala',de:NOME,txt});
       if(CFG.tr) trAdd(NOME,txt,true);
     }
-  }catch(e){ toast('⚠️ A IA falhou num trecho — seguindo'); }
+  }catch(e){ toast(t('aiChunkFail')); }
   IA_OCUPADA=false;
 }
 function inicioIA(){
@@ -442,7 +617,7 @@ function inicioIA(){
 function paraIA(){ try{ IA_PROC&&IA_PROC.disconnect(); }catch(e){} try{ IA_CTX&&IA_CTX.close(); }catch(e){} IA_PROC=null; IA_CTX=null; IA_BUF=[]; IA_OCUPADA=false; }
 function ligaWebSpeech(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  REC=new SR(); REC.lang='pt-BR'; REC.continuous=true; REC.interimResults=true;
+  REC=new SR(); REC.lang=LANG==='pt-BR'?'pt-BR':'en-US'; REC.continuous=true; REC.interimResults=true;
   REC.onresult=ev=>{
     let interim='',final='';
     for(let i=ev.resultIndex;i<ev.results.length;i++){
@@ -451,27 +626,27 @@ function ligaWebSpeech(){
     }
     captionLocal(interim||final,false);
     if(final.trim()){
-      difunde({t:'fala',de:NOME||'pessoa',txt:final.trim()});
+      difunde({t:'fala',de:NOME,txt:final.trim()});
       if(CFG.tr) trAdd(NOME,final.trim(),true);
       captionLocal(final.trim(),true);
     }
   };
   REC.onend=()=>{ if(CC&&CFG.motor==='nav') try{REC.start();}catch(e){} };
-  try{ REC.start(); }catch(e){ toast('Não deu pra ligar as legendas'); return false; }
+  try{ REC.start(); }catch(e){ toast(t('ccFail')); return false; }
   return true;
 }
 async function ligaCC(){
-  if(!STREAM||!STREAM.getAudioTracks().length){ toast('Sem microfone — sem legendas'); return; }
+  if(!STREAM||!STREAM.getAudioTracks().length){ toast(t('noMicCaptions')); return; }
   if(CFG.motor==='ia'){
     try{
       await carregaIA();
       inicioIA();
       CC=true; $('#c-cc').classList.add('ativo');
-      toast('📝 Legendas com IA LOCAL ligadas — o que você falar aparece pra todos');
-    }catch(e){ toast('IA local falhou — tentando a voz do navegador…'); CFG.motor='nav'; salvaCFG(); pintaCfg(); if(ligaWebSpeech()){ CC=true; $('#c-cc').classList.add('ativo'); } }
+      toast(t('captionsOnAI'));
+    }catch(e){ toast(t('aiFailFallback')); CFG.motor='nav'; salvaCFG(); pintaCfg(); if(ligaWebSpeech()){ CC=true; $('#c-cc').classList.add('ativo'); } }
   }else{
-    if(!TEM_SR){ toast('Seu navegador não suporta legendas de voz (tente Chrome/Edge, ou use a IA local)'); return; }
-    if(ligaWebSpeech()){ CC=true; $('#c-cc').classList.add('ativo'); toast('📝 Legendas ligadas (voz do navegador)'); }
+    if(!TEM_SR){ toast(t('captionsUnsupported')); return; }
+    if(ligaWebSpeech()){ CC=true; $('#c-cc').classList.add('ativo'); toast(t('captionsOnBrowser')); }
   }
 }
 function desligaCC(){ CC=false; try{REC&&REC.stop();}catch(e){} paraIA(); $('#c-cc').classList.remove('ativo'); captionLocal('',true); }
@@ -483,7 +658,7 @@ function captionLocal(txt,fixa){
   let c=b.querySelector('.caption');
   if(!txt){ if(c&&fixa) c.remove(); return; }
   if(!c){ c=document.createElement('div'); c.className='caption'; b.appendChild(c); }
-  c.innerHTML='<b>você:</b> '+esc(txt);
+  c.innerHTML='<b>'+esc(t('youCaption'))+':</b> '+esc(txt);
 }
 
 /* ── peer mesh (mesmo núcleo da v1) ── */
@@ -500,7 +675,7 @@ function ligarPar(id,nome){
   call.on('close',()=>remover(id));
   const conn=PEER.connect(id,{reliable:true});
   conn.on('data',d=>receber(d,conn));
-  conn.on('open',()=>{ try{conn.send({t:'ola',nome:NOME||'pessoa'});}catch(e){} });
+  conn.on('open',()=>{ try{conn.send({t:'ola',nome:NOME});}catch(e){} });
   conn.on('close',()=>remover(id));
   const p={call,conn,ui:caixaVideo(id,nome||'…',false),nome:nome||''};
   PAR.set(id,p); conta();
@@ -512,22 +687,22 @@ function receber(d,conn){
   if(d.t==='ola'){
     const p=PAR.get(idOrig);
     const jaSabia=!!(p&&p.nome);
-    if(p){ p.nome=d.nome||'pessoa'; setNomeTile(idOrig,p.nome); }
+    if(p){ p.nome=d.nome||''; setNomeTile(idOrig,p.nome); }
     /* FIX: responde com o próprio nome se ainda não conhecia a pessoa —
        antes, quem chegava depois nunca sabia o nome do anfitrião (a guarda
        antiga checava DEPOIS de registrar o nome e nunca respondia) */
-    if(!jaSabia){ try{ conn.send({t:'ola',nome:NOME||'Convidado'}); }catch(e){} }
+    if(!jaSabia){ try{ conn.send({t:'ola',nome:NOME}); }catch(e){} }
     if(EU_SOU_HOST){ try{ conn.send({t:'cfg',tr:CFG.tr}); }catch(e){} }
     for(const [id,x] of PAR.entries()){
       if(id===idOrig||!x.conn||!x.conn.open) continue;
-      try{ x.conn.send({t:'apresenta',id:idOrig,nome:p?p.nome:'pessoa'}); }catch(e){}
-      try{ conn.send({t:'apresenta',id,nome:x.nome||'pessoa'}); }catch(e){}
+      try{ x.conn.send({t:'apresenta',id:idOrig,nome:p?p.nome:''}); }catch(e){}
+      try{ conn.send({t:'apresenta',id,nome:x.nome||''}); }catch(e){}
     }
   }
   else if(d.t==='apresenta'){ if(d.id&&d.id!==PEER.id) ligarPar(d.id,d.nome); }
-  else if(d.t==='chat'){ chatAdd(d.txt,d.de,false); if(d.de) toast('💬 nova mensagem de '+(d.de||'pessoa')); }
+  else if(d.t==='chat'){ chatAdd(d.txt,d.de,false); toast(t('newMsgFrom',{name:nomeLocal(d.de)})); }
   else if(d.t==='estado'){ setEstado(idOrig,{mic:d.mic,cam:d.cam}); }
-  else if(d.t==='cfg'){ if(!EU_SOU_HOST){ CFG.tr=!!d.tr; salvaCFG(); pintaCfg(); toast(d.tr?'📝 Transcrição coletiva LIGADA pelo anfitrião':'📝 Transcrição coletiva desligada pelo anfitrião'); } }
+  else if(d.t==='cfg'){ if(!EU_SOU_HOST){ CFG.tr=!!d.tr; salvaCFG(); pintaCfg(); toast(d.tr?t('trOnByHost'):t('trOffByHost')); } }
   else if(d.t==='reacao'){ const p=PAR.get(idOrig); const b=p?p.ui.box:document.getElementById('v-eu'); voaEmoji(b||$('#grid'),d.emoji,false); }
   else if(d.t==='mao'){ setMao(idOrig,!!d.up); }
   else if(d.t==='fala'){
@@ -536,7 +711,7 @@ function receber(d,conn){
     let c=b.querySelector&&b.querySelector('.caption');
     if(b.classList&&b.classList.contains('vbox')){
       if(!c){ c=document.createElement('div'); c.className='caption'; b.appendChild(c); }
-      c.innerHTML='<b>'+esc(d.de||'pessoa')+':</b> '+esc(d.txt);
+      c.innerHTML='<b>'+esc(nomeLocal(d.de))+':</b> '+esc(d.txt);
       clearTimeout(c._h); c._h=setTimeout(()=>c.remove(),5000);
     }
     if(CFG.tr) trAdd(d.de,d.txt,false);
@@ -544,7 +719,7 @@ function receber(d,conn){
 }
 
 async function entrar(sala,criando){
-  if(typeof Peer==='undefined'){ $('#av-net').classList.add('on'); throw new Error('Módulo de chamadas não carregou — recarrega a página'); }
+  if(typeof Peer==='undefined'){ $('#av-net').classList.add('on'); throw new Error(t('moduleFail')); }
   SALA=sala;
   EU_SOU_HOST=!!criando;
   /* FIX: entrada por link do convite era SEM nome — o campo nasce vazio e o
@@ -555,7 +730,7 @@ async function entrar(sala,criando){
   $('#p-sala').textContent='# '+SALA;
   history.replaceState(null,'',location.pathname+'?sala='+SALA);
   await pegarMidia();
-  const ui=caixaVideo('eu',NOME||'você',true); ui.vid.srcObject=STREAM;
+  const ui=caixaVideo('eu',NOME||t('you'),true); ui.vid.srcObject=STREAM;
   monitoraVoz(STREAM,ui.box);
   T0=Date.now(); TIMER=setInterval(duracao,1000);
   return new Promise((resolve,reject)=>{
@@ -568,10 +743,10 @@ async function entrar(sala,criando){
         const conn=PEER.connect(porteiro,{reliable:true});
         conn.on('data',d=>receber(d,conn));   /* FIX: convidado abria a conn mas nunca ESCUTAVA — chat/nome/reação do host não chegavam */
         let vivo=false;
-        conn.on('open',()=>{ vivo=true; try{conn.send({t:'ola',nome:NOME||'pessoa'});}catch(e){}
+        conn.on('open',()=>{ vivo=true; try{conn.send({t:'ola',nome:NOME});}catch(e){}
           /* FIX: host precisa entrar no PAR do convidado (tile) E receber a chamada de mídia — ninguém iniciava */
           if(!PAR.has(porteiro)){
-            const hp={call:null,conn,ui:caixaVideo(porteiro,'Convidado',false),nome:''};
+            const hp={call:null,conn,ui:caixaVideo(porteiro,t('guest'),false),nome:''};
             PAR.set(porteiro,hp); conta();
             try{
               const call=PEER.call(porteiro,STREAM);
@@ -597,12 +772,12 @@ async function entrar(sala,criando){
         conn.on('close',()=>remover(conn.peer));
         if(!PAR.has(conn.peer)){ PAR.set(conn.peer,{call:null,conn,ui:caixaVideo(conn.peer,'…',false),nome:''}); conta(); }
       });
-      toast(criando?'🎙️ Chamada criada! Copie o link e manda pras pessoas.':'👋 Você entrou na chamada');
+      toast(criando?t('created'):t('joined'));
       resolve();
     });
     PEER.on('error',e=>{
       if(e.type==='unavailable-id'&&criando){ try{PEER.destroy();}catch(err){} PEER=null; entrar(sala,false).then(resolve).catch(reject); return; }
-      if(!resolvido&&(e.type==='network'||e.type==='server-error'||e.type==='socket-error')){ $('#av-net').classList.add('on'); reject(new Error('Rede bloqueando chamadas')); return; }
+      if(!resolvido&&(e.type==='network'||e.type==='server-error'||e.type==='socket-error')){ $('#av-net').classList.add('on'); reject(new Error(t('networkBlock'))); return; }
       netRuim();
     });
   });
@@ -619,17 +794,17 @@ function sair(){
   $('#sala').hidden=true; $('#barra').hidden=true; $('#emojis').hidden=true;
   $('#home').hidden=false;
   history.replaceState(null,'',location.pathname);
-  toast('👋 Você saiu da chamada');
+  toast(t('left'));
 }
 
 /* ── controles ── */
 $('#c-mic').onclick=()=>{
-  const trk=STREAM&&STREAM.getAudioTracks()[0]; if(!trk) return toast('Sem microfone');
+  const trk=STREAM&&STREAM.getAudioTracks()[0]; if(!trk) return toast(t('noMic'));
   trk.enabled=!trk.enabled; $('#c-mic').classList.toggle('off',!trk.enabled);
   setEstado('eu',{mic:trk.enabled}); difunde({t:'estado',mic:trk.enabled});
 };
 $('#c-cam').onclick=()=>{
-  const trk=STREAM&&STREAM.getVideoTracks()[0]; if(!trk) return toast('Sem câmera');
+  const trk=STREAM&&STREAM.getVideoTracks()[0]; if(!trk) return toast(t('noCam'));
   trk.enabled=!trk.enabled; $('#c-cam').classList.toggle('off',!trk.enabled);
   setEstado('eu',{cam:trk.enabled}); difunde({t:'estado',cam:trk.enabled});
 };
@@ -650,32 +825,32 @@ async function voltarCamera(){
     await trocaVideoDeTodos(t);
     if(STREAM){ const velho=STREAM.getVideoTracks()[0]; if(velho) STREAM.removeTrack(velho); STREAM.addTrack(t); }
     const meu=document.getElementById('v-eu'); if(meu) meu.querySelector('video').srcObject=STREAM;
-    toast('📹 De volta à câmera');
-  }catch(e){ toast('Não deu pra voltar à câmera — use o botão 📹'); }
+    toast(t('backToCam'));
+  }catch(e){ toast(t('backToCamFail')); }
 }
 $('#c-tela').onclick=async()=>{
-  if(!navigator.mediaDevices.getDisplayMedia) return toast('Seu navegador não suporta compartilhar tela');
+  if(!navigator.mediaDevices.getDisplayMedia) return toast(t('screenUnsupported'));
   try{
     const tela=await navigator.mediaDevices.getDisplayMedia({video:true});
     const t=tela.getVideoTracks()[0];
     const fora=await trocaVideoDeTodos(t);
-    if(fora) toast('⚠️ '+fora+' pessoa(s) só-áudio não recebem a tela (P2P sem renegociação)');
+    if(fora) toast(t('screenAudioOnly',{n:fora}));
     const meu=document.getElementById('v-eu'); if(meu) meu.querySelector('video').srcObject=new MediaStream([t]);
     const velha=STREAM&&STREAM.getVideoTracks()[0]; if(velha) velha.stop();
-    t.onended=()=>{ toast('Compartilhamento encerrado'); voltarCamera(); };
+    t.onended=()=>{ toast(t('screenEnded')); voltarCamera(); };
     $('#c-tela').classList.add('ativo');
-    if(!fora) toast('📺 Tela sendo compartilhada');
+    if(!fora) toast(t('screenSharing'));
   }catch(e){}
 };
 $('#c-mao').onclick=()=>{
   const up=!document.querySelector('#v-eu .badge-mao');
-  setMao('eu',up); difunde({t:'mao',up}); toast(up?'✋ Mão levantada':'Mão abaixada');
+  setMao('eu',up); difunde({t:'mao',up}); toast(up?t('handUp'):t('handDown'));
 };
 $('#c-emoji').onclick=()=>{ $('#emojis').hidden=!$('#emojis').hidden; };
 document.querySelectorAll('#emojis button').forEach(b=>{
   b.onclick=()=>{
     const e=b.dataset.e;
-    if(e==='✋'){ const up=!document.querySelector('#v-eu .badge-mao'); setMao('eu',up); difunde({t:'mao',up}); toast(up?'✋ Mão levantada':'Mão abaixada'); }
+    if(e==='✋'){ const up=!document.querySelector('#v-eu .badge-mao'); setMao('eu',up); difunde({t:'mao',up}); toast(up?t('handUp'):t('handDown')); }
     else{ voaEmoji(document.getElementById('v-eu'),e,true); difunde({t:'reacao',emoji:e}); }
     $('#emojis').hidden=true;
   };
@@ -687,14 +862,14 @@ function pintaCfg(){
   $('#md-base').classList.toggle('on',CFG.modelo==='base');
   const tr=$('#cfg-tr');
   tr.classList.toggle('on',CFG.tr);
-  tr.textContent=CFG.tr?'📝 LIGADA':'📝 DESLIGADA';
+  tr.textContent=CFG.tr?t('cfgOn'):t('cfgOff');
   tr.disabled=!!(EU_SOU_HOST===false&&SALA);
-  $('#cfg-host-note').textContent=(SALA&&!EU_SOU_HOST)?'A transcrição coletiva é definida pelo anfitrião — todo mundo recebe a mesma configuração.':'Você é o anfitrião: esse botão define a transcrição pra TODOS na chamada.';
+  $('#cfg-host-note').textContent=(SALA&&!EU_SOU_HOST)?t('cfgHostNoteGuest'):t('cfgHostNoteHost');
 }
 $('#m-ia').onclick=()=>{ CFG.motor='ia'; salvaCFG(); pintaCfg(); };
 $('#m-nav').onclick=()=>{ CFG.motor='nav'; salvaCFG(); pintaCfg(); };
 $('#md-tiny').onclick=()=>{ CFG.modelo='tiny'; salvaCFG(); pintaCfg(); };
-$('#md-base').onclick=()=>{ CFG.modelo='base'; salvaCFG(); pintaCfg(); toast('Modelo novo vale na próxima vez que ligar as legendas'); };
+$('#md-base').onclick=()=>{ CFG.modelo='base'; salvaCFG(); pintaCfg(); toast(t('modelNext')); };
 $('#cfg-tr').onclick=()=>{
   CFG.tr=!CFG.tr; salvaCFG(); pintaCfg();
   if(SALA&&EU_SOU_HOST) difunde({t:'cfg',tr:CFG.tr});
@@ -710,8 +885,8 @@ $('#chat-in').addEventListener('keydown',e=>{ if(e.key==='Enter') chatSend(); })
 $('#c-sair').onclick=sair;
 $('#b-copiar').onclick=async()=>{
   const link=location.origin+location.pathname+'?sala='+SALA;
-  try{ await navigator.clipboard.writeText(link); toast('🔗 Link copiado — manda pras pessoas!'); }
-  catch(e){ prompt('Copie o link do convite:',link); }
+  try{ await navigator.clipboard.writeText(link); toast(t('copyOk')); }
+  catch(e){ prompt(t('copyPrompt'),link); }
 };
 
 $('#b-criar').onclick=async()=>{
@@ -721,15 +896,45 @@ $('#b-criar').onclick=async()=>{
 };
 $('#b-entrar').onclick=async()=>{
   const s=parseSala($('#in-sala').value);
-  if(!s) return toast('Cole o link ou o código da sala');
+  if(!s) return toast(t('pasteRoom'));
   const b=$('#b-entrar'); b.disabled=true;
   try{ await entrar(s,false); }catch(e){ toast('⚠️ '+e.message); $('#av-net').classList.add('on'); }
   b.disabled=false;
 };
 
-(function boot(){
+$('#b-lang').onclick=()=>setLang(LANG==='en'?'pt-BR':'en');
+let pickerResolve=null;
+function fechaPicker(lang){ setLang(lang); $('#lang-picker').hidden=true;
+  if(pickerResolve){ const r=pickerResolve; pickerResolve=null; r(); } }
+document.querySelectorAll('.lang-opt').forEach(o=>{
+  o.onclick=()=>setLang(o.dataset.lang,false);   /* pré-visualiza na hora; salva no Continuar */
+});
+$('#lang-continue').onclick=()=>fechaPicker(LANG);
+$('#lang-close').onclick=()=>fechaPicker('en');  /* fechar = English */
+$('#lang-picker').addEventListener('click',e=>{ if(e.target.id==='lang-picker') fechaPicker('en'); });
+$('#lang-picker').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ e.preventDefault(); fechaPicker('en'); return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){
+    e.preventDefault(); setLang(LANG==='en'?'pt-BR':'en',false);
+    document.querySelector('.lang-opt[data-lang="'+LANG+'"]').focus(); return;
+  }
+  if(e.key==='Tab'){   /* foco preso no picker (aria-modal) */
+    const f=[...document.querySelectorAll('#lang-picker button')];
+    const i=f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+  }
+});
+
+(async function boot(){
+  applyLang();
+  if(!LANG_SAVED){   /* primeira abertura: picker bonito, English pré-selecionado */
+    $('#lang-picker').hidden=false;
+    $('#lang-en').focus();
+    await new Promise(r=>pickerResolve=r);
+  }
   const s=parseSala(location.search);
-  if(s){ $('#in-sala').value=s; entrar(s,false).catch(()=>toast('⚠️ Não deu pra entrar — tenta de novo')); }
+  if(s){ $('#in-sala').value=s; entrar(s,false).catch(()=>toast(t('joinFail'))); }
 })();
 </script>
 </body>
