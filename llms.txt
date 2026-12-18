@@ -1,0 +1,15 @@
+# CallChat
+
+> Voice and video calls right in the browser — no login, nothing to install. Create a room, share the link, and talk peer-to-peer (WebRTC): media and in-call chat travel directly between browsers. Includes screen sharing, raise hand, reactions and live captions from local AI (Whisper running in your browser). English by default, Português (BR) included.
+
+Site: https://callchat-lucsdevgg.vercel.app/
+Source code (MIT): https://github.com/lucsdevgg/callchat
+
+## Key pages
+- Home / start a call: https://callchat-lucsdevgg.vercel.app/
+- Privacy: https://callchat-lucsdevgg.vercel.app/privacy.html
+- Terms: https://callchat-lucsdevgg.vercel.app/terms.html
+
+## Notes for agents
+- Signaling uses the PeerJS public cloud; media is 100% P2P (Google STUN). Nothing is recorded and rooms vanish when the call ends.
+- Up to ~6 people per room (mesh). Networks that block P2P may prevent connection.

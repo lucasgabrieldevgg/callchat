@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — CallChat</title>
+<meta name="description" content="How CallChat handles your data: P2P media, PeerJS signaling, local captions and localStorage.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.65}a{color:inherit}</style>
+</head>
+<body>
+
+<h1>Privacy — CallChat</h1>
+<p><em>Last updated: 2026-12-18. This page describes what the code actually does; it is not legal advice.</em></p>
+<h2>No accounts, nothing recorded</h2>
+<p>There is no sign-up. The optional "login" is just a display name saved in your browser. Calls are not recorded by CallChat, and the room disappears when the call ends.</p>
+<h2>How media flows</h2>
+<ul>
+<li><strong>Audio, video, screen sharing and in-call chat go peer-to-peer</strong> (WebRTC) directly between participants' browsers. CallChat has no media server.</li>
+<li><strong>Signaling</strong> (introducing the browsers to each other) uses the PeerJS public cloud, and Google STUN servers help browsers find a direct path. Those services see connection metadata (such as IP addresses and room/peer ids), not your media.</li>
+<li><strong>Live captions</strong> run locally: Whisper (transformers.js) executes in your browser after a one-time model download from a CDN. If local AI is unavailable, the fallback is your browser's speech recognition, which in some browsers (e.g. Chrome) is processed by the browser vendor's servers.</li>
+<li>Anyone with the room link can join the call — share it only with people you want in the room. Other participants can see/hear what you share and could record on their own device; CallChat cannot prevent that.</li>
+</ul>
+<h2>On your device</h2>
+<p>localStorage holds only your display name, language choice and call settings. Camera/microphone/screen access is requested by the browser and can be revoked there at any time.</p>
+<h2>No ads, no tracking</h2>
+<p>No advertising or analytics cookies. Libraries/fonts load from CDNs (unpkg, jsDelivr, Google Fonts), which see standard request data.</p>
+<h2>Contact</h2>
+<p>Questions: open an issue at <a href="https://github.com/lucsdevgg/callchat">github.com/lucsdevgg/callchat</a>.</p>
+<p><a href="/">← Back to CallChat</a> · <a href="/terms.html">Terms</a></p>
+
+</body>
+</html>
